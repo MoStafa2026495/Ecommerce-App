@@ -2,16 +2,72 @@
 import React from 'react'
 import Link from 'next/link'
 
+interface Category {
+  id: number;
+  name: string;
+  icon: string;
+  color: string;
+  description: string;
+}
+
 export default function Categories() {
-  const categories = [
-    { id: 1, name: 'Fresh Fruits', icon: 'fas fa-apple-alt', color: 'bg-success' },
-    { id: 2, name: 'Vegetables', icon: 'fas fa-carrot', color: 'bg-warning' },
-    { id: 3, name: 'Dairy Products', icon: 'fas fa-cheese', color: 'bg-info' },
-    { id: 4, name: 'Meat & Seafood', icon: 'fas fa-fish', color: 'bg-danger' },
-    { id: 5, name: 'Bakery', icon: 'fas fa-bread-slice', color: 'bg-secondary' },
-    { id: 6, name: 'Beverages', icon: 'fas fa-wine-bottle', color: 'bg-primary' },
-    { id: 7, name: 'Snacks', icon: 'fas fa-cookie-bite', color: 'bg-dark' },
-    { id: 8, name: 'Household', icon: 'fas fa-home', color: 'bg-success' }
+  const categories: Category[] = [
+    { 
+      id: 1, 
+      name: 'Fresh Fruits', 
+      icon: 'fas fa-apple-alt', 
+      color: 'bg-success',
+      description: 'Juicy and nutritious fruits from local farms'
+    },
+    { 
+      id: 2, 
+      name: 'Vegetables', 
+      icon: 'fas fa-carrot', 
+      color: 'bg-warning',
+      description: 'Fresh and organic vegetables for healthy living'
+    },
+    { 
+      id: 3, 
+      name: 'Dairy Products', 
+      icon: 'fas fa-cheese', 
+      color: 'bg-info',
+      description: 'Fresh milk, cheese, and other dairy essentials'
+    },
+    { 
+      id: 4, 
+      name: 'Meat & Seafood', 
+      icon: 'fas fa-fish', 
+      color: 'bg-danger',
+      description: 'Premium quality meat and fresh seafood'
+    },
+    { 
+      id: 5, 
+      name: 'Bakery', 
+      icon: 'fas fa-bread-slice', 
+      color: 'bg-secondary',
+      description: 'Freshly baked bread and pastries'
+    },
+    { 
+      id: 6, 
+      name: 'Beverages', 
+      icon: 'fas fa-wine-bottle', 
+      color: 'bg-primary',
+      description: 'Refreshing drinks for every occasion'
+    },
+    { 
+      id: 7, 
+      name: 'Snacks', 
+      icon: 'fas fa-cookie-bite', 
+      color: 'bg-dark',
+      description: 'Delicious snacks for your cravings'
+    },
+    { 
+      id: 8, 
+      name: 'Household', 
+      icon: 'fas fa-home', 
+      color: 'bg-success',
+      description: 'Essential items for your home'
+    }
   ]
 
   return (

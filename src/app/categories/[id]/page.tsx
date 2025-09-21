@@ -80,7 +80,18 @@ export default function CategoryPage() {
   const currentCategory = categories[categoryId as keyof typeof categories]
   const products = allProducts[categoryId as keyof typeof allProducts] || []
 
-  const handleAddToCart = (product: any) => {
+  interface Product {
+    id: number;
+    name: string;
+    price: number;
+    originalPrice?: number;
+    image: string;
+    rating?: number;
+    discount?: string;
+    inStock?: boolean;
+  }
+
+  const handleAddToCart = (product: Product) => {
     addToCart({
       id: product.id,
       name: product.name,
@@ -92,7 +103,7 @@ export default function CategoryPage() {
     setShowToast(true)
   }
 
-  const handleWishlistToggle = (product: any) => {
+  const handleWishlistToggle = (product: Product) => {
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id)
       setToastMessage(`${product.name} removed from wishlist!`)
@@ -115,7 +126,7 @@ export default function CategoryPage() {
       <div className="container py-5">
         <div className="text-center">
           <h2>Category Not Found</h2>
-          <p className="text-muted">The category you're looking for doesn't exist.</p>
+          <p className="text-muted">The category you&apos;re looking for doesn&apos;t exist.</p>
           <Link href="/categories" className="btn btn-primary">
             Back to Categories
           </Link>

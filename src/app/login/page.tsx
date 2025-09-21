@@ -54,11 +54,11 @@ export default function LoginPage() {
     try {
       // Simulate API call to send reset password email
       await new Promise(resolve => setTimeout(resolve, 1000))
-      setToastMessage('If an account with that email exists, we\'ve sent a password reset link.')
+      setToastMessage('If an account with that email exists, we&apos;ve sent a password reset link.')
       setToastType('success')
       setShowToast(true)
       setShowForgotPassword(false)
-    } catch (error) {
+    } catch {
       setToastMessage('Failed to send reset link. Please try again.')
       setToastType('error')
       setShowToast(true)
@@ -94,7 +94,7 @@ export default function LoginPage() {
         setToastType('error')
         setShowToast(true)
       }
-    } catch (error) {
+    } catch {
       setToastMessage('An error occurred. Please try again.')
       setToastType('error')
       setShowToast(true)
@@ -190,7 +190,7 @@ export default function LoginPage() {
 
               <div className="text-center">
                 <p className="mb-0">
-                  Don't have an account?{' '}
+                  Don&apos;t have an account?{' '}
                   <Link href="/register" className="text-decoration-none fw-semibold">
                     Sign up here
                   </Link>

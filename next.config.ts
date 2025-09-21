@@ -5,14 +5,16 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**',  // Allow all domains in development
+        hostname: '**',  // Allow all domains
       },
     ],
-    // Disable image optimization in development to prevent errors
-    unoptimized: process.env.NODE_ENV === 'development',
+    // Disable image optimization to prevent deployment issues
+    unoptimized: true,
   },
-  // Disable React strict mode to prevent double rendering in development
+  // Disable React strict mode to prevent double rendering
   reactStrictMode: false,
+  // Add output: 'standalone' for better Vercel compatibility
+  output: 'standalone',
 };
 
 export default nextConfig;

@@ -1,13 +1,11 @@
 'use client'
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
-import { useRouter } from 'next/navigation';
 import Toast from '@/componenets/Toast/Toast';
 
 export default function NewRegisterPage() {
   const { register } = useAuth();
-  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
@@ -18,7 +16,6 @@ export default function NewRegisterPage() {
     lastName: '',
     email: '',
     password: '',
-    confirmPassword: '',
     phone: '',
     address: '',
     city: '',
@@ -37,15 +34,8 @@ export default function NewRegisterPage() {
     e.preventDefault();
     
     // Basic validation
-    if (formData.password !== formData.confirmPassword) {
-      setToastMessage('Passwords do not match!');
-      setToastType('error');
-      setShowToast(true);
-      return;
-    }
-
     if (formData.password.length < 6) {
-      setToastMessage('Password must be at least 6 characters long!');
+      setToastMessage('Password must be at least 6 characters long');
       setToastType('error');
       setShowToast(true);
       return;
@@ -54,13 +44,12 @@ export default function NewRegisterPage() {
     setIsLoading(true);
 
     try {
-      const { confirmPassword, ...registrationData } = formData;
       const success = await register({
-        ...registrationData,
-        phone: registrationData.phone || '',
-        address: registrationData.address || '',
-        city: registrationData.city || '',
-        zipCode: registrationData.zipCode || ''
+        ...formData,
+        phone: formData.phone || '',
+        address: formData.address || '',
+        city: formData.city || '',
+        zipCode: formData.zipCode || ''
       });
 
       if (success) {
@@ -158,8 +147,7 @@ export default function NewRegisterPage() {
                       className="form-control"
                       id="confirmPassword"
                       name="confirmPassword"
-                      value={formData.confirmPassword}
-                      onChange={handleInputChange}
+                      placeholder="Confirm Password"
                       required
                       minLength={6}
                     />

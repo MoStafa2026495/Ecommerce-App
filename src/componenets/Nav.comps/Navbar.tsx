@@ -7,6 +7,21 @@ import { useAuth } from '@/contexts/AuthContext'
 export default function Navbar() {
   const { getCartItemsCount } = useCart()
   const { user, isAuthenticated, logout } = useAuth()
+  // Handle loading state
+  if (typeof window === 'undefined') {
+    return (
+      <div className="bg-dark text-white py-2">
+        <div className="container">
+          <div className="row">
+            <div className="col-12 text-end">
+              <span>Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* Top Header */}
@@ -36,7 +51,14 @@ export default function Navbar() {
                   </Link>
                   <button 
                     className="btn btn-link text-white text-decoration-none p-0"
-                    onClick={logout}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      try {
+                        logout();
+                      } catch (error) {
+                        console.error('Logout error:', error);
+                      }
+                    }}
                   >
                     <i className="fas fa-sign-out-alt me-2"></i>
                     Logout

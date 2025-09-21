@@ -5,11 +5,21 @@ import Image from 'next/image'
 import { useWishlist } from '@/contexts/WishlistContext'
 import { useCart } from '@/contexts/CartContext'
 
+interface WishlistItem {
+  id: number;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  image?: string;
+  category?: string;
+  rating?: number;
+}
+
 export default function WishlistPage() {
   const { wishlistItems, removeFromWishlist } = useWishlist()
   const { addToCart } = useCart()
 
-  const handleMoveToCart = (item: any) => {
+  const handleMoveToCart = (item: WishlistItem) => {
     addToCart({
       id: item.id,
       name: item.name,
@@ -36,7 +46,7 @@ export default function WishlistPage() {
         </div>
       ) : (
         <div className="row g-4">
-          {wishlistItems.map((item) => (
+          {wishlistItems.map((item: WishlistItem) => (
             <div key={item.id} className="col-lg-3 col-md-4 col-sm-6">
               <div className="card h-100 shadow-sm border-0 product-card">
                 <div className="position-relative">
@@ -72,9 +82,9 @@ export default function WishlistPage() {
                   {item.rating && (
                     <div className="mb-2">
                       {[...Array(5)].map((_, i) => (
-                        <i key={i} className={`fas fa-star ${i < Math.floor(item.rating!) ? 'text-warning' : 'text-muted'}`}></i>
+                        <i key={i} className={`fas fa-star ${i < Math.floor(item.rating || 0) ? 'text-warning' : 'text-muted'}`}></i>
                       ))}
-                      <small className="text-muted ms-1">({item.rating})</small>
+                      <small className="text-muted ms-1">({item.rating?.toFixed(1)})</small>
                     </div>
                   )}
                   

@@ -1,20 +1,18 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+// Removed unused router import
 import { useAuth } from '@/contexts/AuthContext'
 import Toast from '@/componenets/Toast/Toast'
 
 export default function RegisterPage() {
   const { register } = useAuth()
-  const router = useRouter()
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
     phone: '',
     password: '',
-    confirmPassword: '',
     address: '',
     city: '',
     zipCode: ''
@@ -23,7 +21,6 @@ export default function RegisterPage() {
   const [showToast, setShowToast] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
   const [toastType, setToastType] = useState<'success' | 'error' | 'info'>('success')
-  const [shouldRedirect, setShouldRedirect] = useState(false)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -33,29 +30,16 @@ export default function RegisterPage() {
     }))
   }
 
-  // Handle redirection after successful registration
-  useEffect(() => {
-    if (shouldRedirect) {
-      window.location.href = '/';
-    }
-  }, [shouldRedirect]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
     // Validate required fields
-    const requiredFields = ['firstName', 'lastName', 'email', 'password', 'confirmPassword']
+    const requiredFields = ['firstName', 'lastName', 'email', 'password']
     const missingFields = requiredFields.filter(field => !formData[field as keyof typeof formData])
     
     if (missingFields.length > 0) {
       setToastMessage(`Please fill in all required fields: ${missingFields.join(', ')}`)
-      setToastType('error')
-      setShowToast(true)
-      return
-    }
-    
-    if (formData.password !== formData.confirmPassword) {
-      setToastMessage('Passwords do not match!')
       setToastType('error')
       setShowToast(true)
       return
@@ -71,17 +55,15 @@ export default function RegisterPage() {
     setIsLoading(true)
 
     try {
-      const { confirmPassword, ...userData } = formData
-      // Ensure we're only sending the fields that the register function expects
       const registrationData = {
-        firstName: userData.firstName,
-        lastName: userData.lastName,
-        email: userData.email,
-        phone: userData.phone || '',
-        address: userData.address || '',
-        city: userData.city || '',
-        zipCode: userData.zipCode || '',
-        password: userData.password
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        phone: formData.phone || '',
+        address: formData.address || '',
+        city: formData.city || '',
+        zipCode: formData.zipCode || '',
+        password: formData.password
       }
       const success = await register(registrationData)
       
@@ -90,15 +72,17 @@ export default function RegisterPage() {
         setToastType('success')
         setShowToast(true)
         
-        // Set flag to trigger redirection in useEffect
-        setShouldRedirect(true)
+        // Redirect after a short delay to show success message
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1500)
       } else {
         setToastMessage('Email already exists. Please use a different email.')
         setToastType('error')
         setShowToast(true)
       }
-    } catch (error) {
-      setToastMessage('An error occurred. Please try again.')
+    } catch {
+      setToastMessage('Registration failed. Please try again.')
       setToastType('error')
       setShowToast(true)
     } finally {
@@ -227,20 +211,6 @@ export default function RegisterPage() {
                       minLength={6}
                     />
                     <div className="form-text">Must be at least 6 characters</div>
-                  </div>
-
-                  <div className="col-md-6">
-                    <label htmlFor="confirmPassword" className="form-label">Confirm Password</label>
-                    <input
-                      type="password"
-                      className="form-control"
-                      id="confirmPassword"
-                      name="confirmPassword"
-                      value={formData.confirmPassword}
-                      onChange={handleInputChange}
-                      required
-                      placeholder="Confirm your password"
-                    />
                   </div>
                 </div>
 

@@ -1,215 +1,224 @@
 'use client'
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react'
+
+import React, { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
 
 export interface User {
-  id: number
-  firstName: string
-  lastName: string
-  email: string
-  phone?: string
-  address?: string
-  city?: string
-  zipCode?: string
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  zipCode?: string;
+  password?: string; // Only for demo purposes, in a real app, never store passwords in localStorage
 }
 
 interface AuthContextType {
-  user: User | null
-  isAuthenticated: boolean
-  login: (email: string, password: string, rememberMe?: boolean) => Promise<boolean>
-  register: (userData: Omit<User, 'id'> & { password: string }, rememberMe?: boolean) => Promise<boolean>
-  logout: () => void
-  updateProfile: (userData: Partial<User>) => void
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+  login: (email: string, password: string, rememberMe?: boolean) => Promise<boolean>;
+  register: (userData: Omit<User, 'id'> & { password: string }, rememberMe?: boolean) => Promise<boolean>;
+  logout: () => void;
+  updateProfile: (userData: Partial<User>) => Promise<boolean>;
+  clearError: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
-  const context = useContext(AuthContext)
+  const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider')
+    throw new Error('useAuth must be used within an AuthProvider');
   }
-  return context
-}
+  return context;
+};
 
 interface AuthProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // Load user from storage on mount and create demo user
+  // Clear error message
+  const clearError = useCallback(() => setError(null), []);
+
+  // Load user from storage on mount
   useEffect(() => {
-    // Create demo user if it doesn't exist
-    const users = JSON.parse(localStorage.getItem('users') || '[]')
-    const demoUser = users.find((u: any) => u.email === 'demo@example.com')
-    
-    if (!demoUser) {
-      const newDemoUser = {
-        id: 1,
-        firstName: 'Demo',
-        lastName: 'User',
-        email: 'demo@example.com',
-        phone: '+1 234 567 8900',
-        address: '123 Demo Street',
-        city: 'Demo City',
-        zipCode: '12345',
-        password: 'demo123'
-      }
-      users.push(newDemoUser)
-      localStorage.setItem('users', JSON.stringify(users))
-    }
-
-    // Check both localStorage and sessionStorage for existing session
-    const loadUserSession = () => {
-      // First try localStorage (remembered sessions)
-      const savedUser = localStorage.getItem('user')
-      if (savedUser) {
-        try {
-          const userData = JSON.parse(savedUser)
-          setUser(userData)
-          setIsAuthenticated(true)
-          return true
-        } catch (e) {
-          console.error('Error parsing user data from localStorage:', e)
-          localStorage.removeItem('user')
+    const loadUser = async () => {
+      try {
+        setIsLoading(true);
+        const userJson = localStorage.getItem('user') || sessionStorage.getItem('user');
+        if (userJson) {
+          const userData = JSON.parse(userJson);
+          setUser(userData);
+          setIsAuthenticated(true);
         }
+      } catch (err) {
+        console.error('Failed to load user:', err);
+        setError('Failed to load user session');
+      } finally {
+        setIsLoading(false);
       }
-      
-      // Then try sessionStorage (temporary sessions)
-      const sessionUser = sessionStorage.getItem('user')
-      if (sessionUser) {
-        try {
-          const userData = JSON.parse(sessionUser)
-          setUser(userData)
-          setIsAuthenticated(true)
-          return true
-        } catch (e) {
-          console.error('Error parsing user data from sessionStorage:', e)
-          sessionStorage.removeItem('user')
-        }
-      }
-      
-      return false
-    }
-    
-    loadUserSession()
-  }, [])
+    };
 
-  const login = async (email: string, password: string, rememberMe: boolean = false): Promise<boolean> => {
-    // Simulate API call
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        // Check if user exists in localStorage (for demo purposes)
-        const users = JSON.parse(localStorage.getItem('users') || '[]')
-        const foundUser = users.find((u: any) => u.email === email && u.password === password)
+    // Initialize demo user
+    const initDemoUser = () => {
+      try {
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const demoUser = users.find((u: User) => u.email === 'demo@example.com');
         
-        if (foundUser) {
-          const { password: _, ...userWithoutPassword } = foundUser
-          setUser(userWithoutPassword)
-          setIsAuthenticated(true)
+        if (!demoUser) {
+          const newDemoUser: User = {
+            id: 1,
+            firstName: 'Demo',
+            lastName: 'User',
+            email: 'demo@example.com',
+            password: 'password', // In a real app, never store plain text passwords
+            phone: '+1 234 567 8900',
+            address: '123 Demo St',
+            city: 'Demo City',
+            zipCode: '12345'
+          };
           
-          // Save user session based on rememberMe
-          if (rememberMe) {
-            localStorage.setItem('user', JSON.stringify(userWithoutPassword))
-          } else {
-            // Use sessionStorage for non-remembered sessions
-            sessionStorage.setItem('user', JSON.stringify(userWithoutPassword))
-          }
-          
-          resolve(true)
-        } else {
-          resolve(false)
+          localStorage.setItem('users', JSON.stringify([...users, newDemoUser]));
         }
-      }, 1000)
-    })
-  }
-
-  const register = async (userData: Omit<User, 'id'> & { password: string }, rememberMe: boolean = false): Promise<boolean> => {
-    // Simulate API call
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        const users = JSON.parse(localStorage.getItem('users') || '[]')
-        
-        // Check if user already exists
-        const existingUser = users.find((u: any) => u.email === userData.email)
-        if (existingUser) {
-          resolve(false)
-          return
-        }
-
-        // Create new user
-        const newUser = {
-          ...userData,
-          id: Date.now()
-        }
-        
-        users.push(newUser)
-        localStorage.setItem('users', JSON.stringify(users))
-        
-        // Auto login after registration
-        const { password: _, ...userWithoutPassword } = newUser
-        setUser(userWithoutPassword)
-        setIsAuthenticated(true)
-        
-        // Save user session based on rememberMe
-        if (rememberMe) {
-          localStorage.setItem('user', JSON.stringify(userWithoutPassword))
-        } else {
-          sessionStorage.setItem('user', JSON.stringify(userWithoutPassword))
-        }
-        
-        resolve(true)
-      }, 1000)
-    })
-  }
-
-  const logout = () => {
-    setUser(null)
-    setIsAuthenticated(false)
-    // Clear both storage mechanisms on logout
-    localStorage.removeItem('user')
-    sessionStorage.removeItem('user')
-  }
-
-  const updateProfile = (userData: Partial<User>) => {
-    if (user) {
-      const updatedUser = { ...user, ...userData }
-      setUser(updatedUser)
-      
-      // Update in both storage mechanisms
-      const userJson = JSON.stringify(updatedUser)
-      
-      // Check which storage has the user and update it
-      if (localStorage.getItem('user')) {
-        localStorage.setItem('user', userJson)
+      } catch (err) {
+        console.error('Failed to initialize demo user:', err);
       }
-      if (sessionStorage.getItem('user')) {
-        sessionStorage.setItem('user', userJson)
+    };
+
+    initDemoUser();
+    loadUser();
+  }, []);
+
+  const login = useCallback(async (email: string, password: string, rememberMe = false): Promise<boolean> => {
+    try {
+      setIsLoading(true);
+      clearError();
+      
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const userData = users.find((u: User) => u.email === email && u.password === password);
+      
+      if (!userData) {
+        setError('Invalid email or password');
+        return false;
       }
       
-      // Update in users array as well
-      const users = JSON.parse(localStorage.getItem('users') || '[]')
-      const updatedUsers = users.map((u: any) => 
+      // Remove password before storing user data
+      // Using _ prefix to indicate intentionally unused variable
+      const { password: _, ...userWithoutPassword } = userData;
+      
+      // Store user data in appropriate storage
+      const storage = rememberMe ? localStorage : sessionStorage;
+      storage.setItem('user', JSON.stringify(userWithoutPassword));
+      
+      setUser(userWithoutPassword);
+      setIsAuthenticated(true);
+      return true;
+    } catch (err) {
+      console.error('Login error:', err);
+      setError('An error occurred during login');
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, [clearError]);
+
+  const register = useCallback(async (userData: Omit<User, 'id'> & { password: string }, rememberMe = false): Promise<boolean> => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      
+      // Check if user already exists
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const existingUser = users.find((u: User) => u.email === userData.email);
+      
+      if (existingUser) {
+        setError('Email already registered');
+        return false;
+      }
+      
+      // Add new user
+      const newUser = {
+        ...userData,
+        id: Date.now(),
+      };
+      
+      localStorage.setItem('users', JSON.stringify([...users, newUser]));
+      
+      // Auto-login after registration
+      return await login(userData.email, userData.password!, rememberMe);
+    } catch (err) {
+      console.error('Registration error:', err);
+      setError('Failed to register user');
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, [login, setError, setIsLoading]);
+
+  const logout = useCallback(() => {
+    // Clear from both storage types
+    localStorage.removeItem('user');
+    sessionStorage.removeItem('user');
+    setUser(null);
+    setIsAuthenticated(false);
+  }, []);
+
+  const updateProfile = useCallback(async (userData: Partial<User>): Promise<boolean> => {
+    if (!user) return false;
+    
+    try {
+      setIsLoading(true);
+      clearError();
+      
+      // Update user data
+      const updatedUser = { ...user, ...userData };
+      
+      // Update in users list
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const updatedUsers = users.map((u: User) => 
         u.id === user.id ? { ...u, ...userData } : u
-      )
-      localStorage.setItem('users', JSON.stringify(updatedUsers))
+      );
+      
+      localStorage.setItem('users', JSON.stringify(updatedUsers));
+      
+      // Update current session
+      const storage = localStorage.getItem('user') ? localStorage : sessionStorage;
+      storage.setItem('user', JSON.stringify(updatedUser));
+      
+      setUser(updatedUser);
+      return true;
+    } catch (err) {
+      console.error('Update profile error:', err);
+      setError('Failed to update profile');
+      return false;
+    } finally {
+      setIsLoading(false);
     }
-  }
+  }, [user, clearError]);
 
-  const value: AuthContextType = {
+  const value = {
     user,
     isAuthenticated,
+    isLoading,
+    error,
     login,
     register,
     logout,
-    updateProfile
-  }
+    updateProfile,
+    clearError,
+  };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  )
-}
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+};

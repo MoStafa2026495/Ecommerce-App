@@ -1,5 +1,5 @@
 'use client'
-import React, { createContext, useContext, useState, ReactNode } from 'react'
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react'
 
 export interface WishlistItem {
   id: number
@@ -34,8 +34,34 @@ interface WishlistProviderProps {
   children: ReactNode
 }
 
+// Key for localStorage
+const WISHLIST_STORAGE_KEY = 'ecommerce_wishlist_items';
+
 export const WishlistProvider: React.FC<WishlistProviderProps> = ({ children }) => {
-  const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([])
+  const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>(() => {
+    // Initialize state with data from localStorage if available
+    if (typeof window !== 'undefined') {
+      try {
+        const savedWishlist = localStorage.getItem(WISHLIST_STORAGE_KEY);
+        return savedWishlist ? JSON.parse(savedWishlist) : [];
+      } catch (error) {
+        console.error('Failed to parse wishlist items from localStorage', error);
+        return [];
+      }
+    }
+    return [];
+  });
+
+  // Save wishlist to localStorage whenever it changes
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistItems));
+      } catch (error) {
+        console.error('Failed to save wishlist to localStorage', error);
+      }
+    }
+  }, [wishlistItems]);
 
   const addToWishlist = (product: WishlistItem) => {
     setWishlistItems(prevItems => {

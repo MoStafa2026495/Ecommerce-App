@@ -1,7 +1,7 @@
 'use client'
 import React, { useState } from 'react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+// Removed unused Link import
+// Removed unused router import
 import { useAuth } from '@/contexts/AuthContext'
 import Toast from '@/componenets/Toast/Toast'
 
@@ -11,7 +11,6 @@ interface AuthLandingProps {
 
 export default function AuthLanding({ onSkip }: AuthLandingProps) {
   const { login, register } = useAuth()
-  const router = useRouter()
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login')
   const [isLoading, setIsLoading] = useState(false)
   const [showToast, setShowToast] = useState(false)
@@ -62,7 +61,7 @@ export default function AuthLanding({ onSkip }: AuthLandingProps) {
         setToastType('error')
         setShowToast(true)
       }
-    } catch (error) {
+    } catch {
       setToastMessage('An error occurred. Please try again.')
       setToastType('error')
       setShowToast(true)
@@ -91,8 +90,11 @@ export default function AuthLanding({ onSkip }: AuthLandingProps) {
     setIsLoading(true)
 
     try {
-      const { confirmPassword, ...userData } = registerData
-      const success = await register(userData)
+      // Remove confirmPassword before sending to register
+      // Using _ prefix to indicate intentionally unused variable
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { confirmPassword, ...userData } = registerData;
+      const success = await register(userData as Omit<typeof registerData, 'confirmPassword'>)
       
       if (success) {
         setToastMessage('Account created successfully! Welcome to FreshCart!')
@@ -107,7 +109,7 @@ export default function AuthLanding({ onSkip }: AuthLandingProps) {
         setToastType('error')
         setShowToast(true)
       }
-    } catch (error) {
+    } catch {
       setToastMessage('An error occurred. Please try again.')
       setToastType('error')
       setShowToast(true)

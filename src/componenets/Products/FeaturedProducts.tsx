@@ -56,7 +56,7 @@ export default function FeaturedProducts() {
         <div className="d-flex justify-content-between align-items-center mb-5">
           <div>
             <h2 className="display-5 fw-bold">Featured Products</h2>
-            <p className="lead text-muted">Don't miss our best deals</p>
+            <p className="lead text-muted">Don&apos;t miss our best deals</p>
           </div>
           <Link href="/products" className="btn btn-outline-primary">
             View All Products <i className="fas fa-arrow-right ms-2"></i>

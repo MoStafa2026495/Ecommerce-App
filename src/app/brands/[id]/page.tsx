@@ -95,19 +95,30 @@ export default function BrandPage() {
   const currentBrand = brands[brandId as keyof typeof brands]
   const products = allProducts[brandId as keyof typeof allProducts] || []
 
-  const handleAddToCart = (product: any) => {
+  interface Product {
+    id: number;
+    name: string;
+    price: number;
+    originalPrice?: number;
+    image: string;
+    rating?: number;
+    discount?: string;
+    inStock?: boolean;
+  }
+
+  const handleAddToCart = (product: Product) => {
     addToCart({
       id: product.id,
       name: product.name,
       price: product.price,
       originalPrice: product.originalPrice,
       image: product.image
-    })
-    setToastMessage(`${product.name} added to cart!`)
-    setShowToast(true)
+    });
+    setToastMessage(`${product.name} added to cart!`);
+    setShowToast(true);
   }
 
-  const handleWishlistToggle = (product: any) => {
+  const handleWishlistToggle = (product: Product) => {
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id)
       setToastMessage(`${product.name} removed from wishlist!`)
@@ -130,7 +141,7 @@ export default function BrandPage() {
       <div className="container py-5">
         <div className="text-center">
           <h2>Brand Not Found</h2>
-          <p className="text-muted">The brand you're looking for doesn't exist.</p>
+          <p className="text-muted">The brand you&apos;re looking for doesn&apos;t exist.</p>
           <Link href="/brands" className="btn btn-primary">
             Back to Brands
           </Link>

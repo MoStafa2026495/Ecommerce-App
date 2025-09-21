@@ -72,9 +72,11 @@ export default function NewArrivals() {
                     justifyContent: 'center',
                     backgroundColor: '#f8f9fa'
                   }}>
-                    <img 
-                      src={product.image} 
+                    <Image
+                      src={product.image}
                       alt={product.name}
+                      width={200}
+                      height={200}
                       style={{
                         width: '100%',
                         height: '100%',
@@ -84,7 +86,7 @@ export default function NewArrivals() {
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.onerror = null;
-                        target.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZDN0Q4RCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCAxMGE0IDQgMCAwIDAtNC00aC0xLjVtLTMuNSA0YTIuNSAyLjUgMCAwIDEtMi41LTIuNW0xMyAwaC0yLjU1Yy0uOTIgMC0MS44LS40LTIuNC0xLjFsLS40LS42Yy0uNi0uNy0xLjUtMS4xLTIuNDUtMS4xaC0zYTQgNCAwIDAgMC00IDR2Mm0wIDRoMTJ2NmEyIDIgMCAwIDEtMiAyaC0xMWEyIDIgMCAwIDEtMi0ydi02YzAtMS4xLjktMiAyLTJoMnptLTctMmg0bTAtMmg0bS0xLTJ2LTQiPjwvcGF0aD48L3N2Zz4=';
+                        target.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZDN0Q4RCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCAxMGE0IDQgMCAwIDAtNC00aC0xLjVtLTMuNSA0YTIuNSAyLjUgMCAwIDEtMi41LTIuNW0xMyAwaC0yLjU1Yy0uOTIgMC0xLjgtLjQtMi40LTEuMWwtLjQtLjZjLS42LS43LTEuNS0xLjEtMi40NS0xLjFoLTNhNCA0IDAgMCAwLTQgNHYybTAgNGgxMnY2YTIgMiAwIDAgMS0yIDJoLTExYTIgMiAwIDAgMS0yLTJ2LTZjMC0xLjEuOS0yIDItMmgyem0tNy0yaDRtMC0yaDRtLTEtMnYtNCI+PC9wYXRoPjwvc3ZnPg=';
                         target.style.objectFit = 'contain';
                         target.style.padding = '2rem';
                         target.style.backgroundColor = '#f8f9fa';

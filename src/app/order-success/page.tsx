@@ -58,13 +58,13 @@ export default function OrderSuccessPage() {
         </div>
         
         <div className="mt-5">
-          <h4>What's Next?</h4>
+          <h4>What&apos;s Next?</h4>
           <div className="row mt-4">
             <div className="col-md-4">
               <div className="text-center">
                 <i className="fas fa-box text-primary fa-2x mb-3"></i>
                 <h6>Order Processing</h6>
-                <p className="text-muted small">We'll prepare your order for shipment</p>
+                <p className="text-muted small">We&apos;ll prepare your order for shipment</p>
               </div>
             </div>
             <div className="col-md-4">
