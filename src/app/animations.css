@@ -1,0 +1,410 @@
+/* ===== GLOBAL TRANSITIONS ===== */
+* {
+  transition: all 0.3s ease-in-out;
+}
+
+/* ===== BUTTON ANIMATIONS ===== */
+.btn {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ===== CARD ANIMATIONS ===== */
+.card {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0) scale(1);
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.product-card .card-img-top {
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.product-card:hover .card-img-top img {
+  transform: scale(1.1);
+}
+
+/* ===== CATEGORY CARDS ===== */
+.category-card {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.category-card .category-icon {
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* ===== BRAND CARDS ===== */
+.brand-card {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  cursor: pointer;
+}
+
+.brand-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.brand-card .brand-logo {
+  transition: all 0.3s ease;
+}
+
+.brand-card:hover .brand-logo {
+  transform: scale(1.05);
+}
+
+/* ===== NAVBAR ANIMATIONS ===== */
+.navbar-nav .nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #007bff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #007bff !important;
+  transform: translateY(-1px);
+}
+
+/* ===== CAROUSEL ANIMATIONS ===== */
+.carousel-item {
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ===== FORM ANIMATIONS ===== */
+.form-control {
+  transition: all 0.3s ease;
+  border: 2px solid #e9ecef;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.form-control:hover {
+  border-color: #007bff;
+}
+
+/* ===== BADGE ANIMATIONS ===== */
+.badge {
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.1);
+}
+
+/* ===== ICON ANIMATIONS ===== */
+.fas, .fab, .far {
+  transition: all 0.3s ease;
+}
+
+.btn:hover .fas,
+.btn:hover .fab,
+.btn:hover .far {
+  transform: scale(1.1);
+}
+
+/* ===== LINK ANIMATIONS ===== */
+a {
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  text-decoration: none !important;
+  transform: translateY(-1px);
+}
+
+/* ===== IMAGE ANIMATIONS ===== */
+img {
+  transition: all 0.3s ease;
+}
+
+.img-hover:hover {
+  transform: scale(1.05);
+}
+
+/* ===== DROPDOWN ANIMATIONS ===== */
+.dropdown-menu {
+  transition: all 0.3s ease;
+  transform: translateY(-10px);
+  opacity: 0;
+}
+
+.dropdown-menu.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ===== MODAL ANIMATIONS ===== */
+.modal.fade .modal-dialog {
+  transition: transform 0.3s ease-out;
+  transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+/* ===== LOADING ANIMATIONS ===== */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* ===== HOVER EFFECTS ===== */
+.hover-shadow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-shadow:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* ===== CART BADGE ANIMATION ===== */
+.cart-badge {
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+}
+
+.cart-badge:hover {
+  transform: scale(1.2);
+}
+
+/* ===== WISHLIST HEART ANIMATION ===== */
+.wishlist-heart {
+  transition: all 0.3s ease;
+}
+
+.wishlist-heart:hover {
+  transform: scale(1.2);
+  color: #dc3545 !important;
+}
+
+.wishlist-heart.active {
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* ===== PRICE ANIMATIONS ===== */
+.price-original {
+  transition: all 0.3s ease;
+}
+
+.price-current {
+  transition: all 0.3s ease;
+}
+
+.product-card:hover .price-current {
+  transform: scale(1.1);
+  color: #28a745 !important;
+}
+
+/* ===== FOOTER ANIMATIONS ===== */
+.footer-link {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* ===== SOCIAL MEDIA ICONS ===== */
+.social-icon {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.social-icon:hover {
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* ===== SEARCH BAR ANIMATIONS ===== */
+.search-input {
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* ===== QUANTITY CONTROLS ===== */
+.quantity-btn {
+  transition: all 0.3s ease;
+}
+
+.quantity-btn:hover {
+  transform: scale(1.1);
+  background-color: #007bff !important;
+  color: white !important;
+}
+
+/* ===== TOAST ANIMATIONS ===== */
+.toast {
+  transition: all 0.3s ease;
+}
+
+.toast.show {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* ===== RESPONSIVE ANIMATIONS ===== */
+@media (max-width: 768px) {
+  .card:hover,
+  .product-card:hover,
+  .category-card:hover,
+  .brand-card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
