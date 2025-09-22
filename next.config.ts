@@ -27,17 +27,14 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  // Ensure server components are properly bundled
-  experimental: {
-    serverComponentsExternalPackages: ['bcryptjs'],
-  },
-  // Exclude node_modules from being bundled in serverless functions
   experimental: {
     serverComponentsExternalPackages: ['bcryptjs'],
     serverActions: {
       bodySizeLimit: '2mb',
     },
   },
+  // Disable server components external package resolution
+  transpilePackages: ['bcryptjs'],
 };
 
 export default nextConfig;

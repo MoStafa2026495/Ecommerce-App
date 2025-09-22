@@ -1,3 +1,5 @@
+'use server';
+
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 
@@ -46,20 +48,29 @@ export async function POST(request: Request) {
       );
     }
 
-    // Hash the new password
-    const hashedPassword = await bcrypt.hash(password, 10);
-    
-    // In a real app, you would update the user's password in your database
-    console.log(`Password updated for email: ${user.email}`);
-    console.log(`New hashed password: ${hashedPassword}`);
-    
-    // Remove the used token
-    passwordResetTokens.delete(token);
+    try {
+      // Hash the new password
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(password, salt);
+      
+      // In a real app, you would update the user's password in your database
+      console.log(`Password updated for email: ${user.email}`);
+      console.log(`New hashed password: ${hashedPassword}`);
+      
+      // Remove the used token
+      passwordResetTokens.delete(token);
 
-    return NextResponse.json(
-      { message: 'Password has been reset successfully' },
-      { status: 200 }
-    );
+      return NextResponse.json(
+        { message: 'Password has been reset successfully' },
+        { status: 200 }
+      );
+    } catch (hashError) {
+      console.error('Error hashing password:', hashError);
+      return NextResponse.json(
+        { message: 'Error processing password reset' },
+        { status: 500 }
+      );
+    }
   } catch (error) {
     console.error('Reset password error:', error);
     return NextResponse.json(
