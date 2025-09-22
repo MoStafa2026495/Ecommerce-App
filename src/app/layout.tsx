@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter } from 'next/font/google';
 import "./globals.css";
 import Navbar from "@/componenets/Nav.comps/Navbar";
 import BootstrapClient from "@/componenets/BootstrapClient";
@@ -10,9 +10,11 @@ import './animations.css';
 
 // Using Inter as a reliable alternative to Geist
 const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+  subsets: ['latin'],
   display: 'swap',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
@@ -30,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${inter.className} font-sans antialiased`}>
         <Providers>
           <Navbar/>
           {children}

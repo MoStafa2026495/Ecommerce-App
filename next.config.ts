@@ -1,21 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Enable static exports
+  output: 'export',
+  
+  // Image optimization
   images: {
+    unoptimized: true, // Required for static export
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**',  // Allow all domains
+        hostname: '**', // Allow all domains
       },
     ],
-    // Disable image optimization to prevent deployment issues
-    unoptimized: true,
   },
+  
   // Disable React strict mode to prevent double rendering
   reactStrictMode: false,
-  // Add output: 'standalone' for better Vercel compatibility
-  output: 'standalone',
-  // Configure webpack to handle server-side dependencies
+  
+  // Webpack configuration
   webpack: (config, { isServer }) => {
     if (!isServer) {
       // Don't include bcryptjs in client-side bundles
@@ -27,8 +30,11 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  
   // External packages that should be bundled for server components
   serverExternalPackages: ['bcryptjs'],
+  
+  // Experimental features
   experimental: {
     serverActions: {
       bodySizeLimit: '2mb',
