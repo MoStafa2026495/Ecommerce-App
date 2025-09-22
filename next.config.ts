@@ -15,6 +15,29 @@ const nextConfig: NextConfig = {
   reactStrictMode: false,
   // Add output: 'standalone' for better Vercel compatibility
   output: 'standalone',
+  // Configure webpack to handle server-side dependencies
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      // Don't include bcryptjs in client-side bundles
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        bcrypt: false,
+        bcryptjs: false,
+      };
+    }
+    return config;
+  },
+  // Ensure server components are properly bundled
+  experimental: {
+    serverComponentsExternalPackages: ['bcryptjs'],
+  },
+  // Exclude node_modules from being bundled in serverless functions
+  experimental: {
+    serverComponentsExternalPackages: ['bcryptjs'],
+    serverActions: {
+      bodySizeLimit: '2mb',
+    },
+  },
 };
 
 export default nextConfig;
